@@ -1,0 +1,48 @@
+
+body {
+    font-family: Arial, sans-serif;
+}
+
+
+.main-container {
+    background-color: #ffffff;
+    width: 100%;
+    max-width: 450px;
+    padding: 30px 40px;
+}
+
+
+h2 {
+    margin-top: 0;
+    margin-bottom: 25px;
+    font-size: 24px;
+}
+
+.select {
+    width: 200px;
+    padding: 6px 10px;
+    border-radius: 6px; 
+    border: 1.5px solid #000; 
+    font-size: 14px;
+    margin-bottom: 15px;
+    appearance: auto;
+}
+
+hr {
+    border: none;
+    border-top: 1px solid #c0c0c0;
+    margin: 10px 0 20px 0;
+}
+
+.prop-row {
+    display: flex;     
+    flex-direction: row;
+    align-items: center; 
+    margin-bottom: 10px;
+    font-size: 16px;
+}
+
+.prop-name {
+    width: 200px;        
+    font-weight: bold;
+}

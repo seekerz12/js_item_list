@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script src="item-list.js"></script>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="main-container">
+      <div>
+        <h2>Item Display</h2>
+      </div>
+      <div>
+        <select name="item-list" id="item-list" class="select"></select>
+      </div>
+      <hr />
+      <div class="prop-row">
+        <div class="prop-name">ID</div>
+        <div id="item-id"></div>
+      </div>
+      <div class="prop-row">
+        <div class="prop-name">Name</div>
+        <div id="item-name"></div>
+      </div>
+      <div class="prop-row">
+        <div class="prop-name">Category</div>
+        <div id="item-category"></div>
+      </div>
+      <div class="prop-row">
+        <div class="prop-name">Inventory Amt.</div>
+        <div id="item-inventory"></div>
+      </div>
+      <div class="prop-row">
+        <div class="prop-name">List price</div>
+        <div id="item-price"></div>
+      </div>
+    </div>
+    <script>
+      const selectElement = document.getElementById("item-list");
+
+      let optionHtml = `<option value=""></option>`;
+      for (let i = 0; i < items.length; i++) {
+        optionHtml += `<option value="${items[i].id}">${items[i].name}</option>`;
+      }
+      selectElement.innerHTML = optionHtml;
+
+      function testchange(event) {
+        console.log("==>event value: ", event.target.value);
+      }
+
+      selectElement.addEventListener("change", function (event) {
+        testchange(event);
+        const selectedId = this.value;
+        if (selectedId == "") {
+          document.getElementById("item-id").innerText = "";
+          document.getElementById("item-name").innerText = "";
+          document.getElementById("item-category").innerText = "";
+          document.getElementById("item-inventory").innerText = "";
+          document.getElementById("item-price").innerText = "";
+        } else {
+          const selectedItem = items.find((item) => item.id == selectedId);
+
+          if (selectedItem) {
+            document.getElementById("item-id").innerText = selectedItem.id;
+            document.getElementById("item-name").innerText = selectedItem.name;
+            document.getElementById("item-category").innerText =
+              selectedItem.category;
+            document.getElementById("item-inventory").innerText =
+              selectedItem.inventory;
+            document.getElementById("item-price").innerText =
+              selectedItem.price;
+          }
+        }
+      });
+    </script>
+  </body>
+</html>
